@@ -1,0 +1,15 @@
+name = "wdw-companion-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[triggers]
+crons = ["*/2 * * * *"]
+
+[[kv_namespaces]]
+binding = "WDW_KV"
+id = "501f4aecc437453fab248e9ec05e94cd"   # run: npx wrangler kv namespace create WDW_KV
+
+[vars]
+FROM_EMAIL = "WDW Wait Companion <onboarding@resend.dev>"   # must be on a domain verified in Resend
+ALLOWED_ORIGIN = "https://YOUR-APP.pages.dev"          # your Pages URL (no trailing slash)
+# Secret, set once (not stored in git):  npx wrangler secret put RESEND_API_KEY
